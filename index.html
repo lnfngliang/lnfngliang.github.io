@@ -3,10 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>用户登录</title>
-    <!-- 引入Tailwind CSS -->
+    <title>生日快乐！</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- 引入Font Awesome -->
     <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
     
     <!-- 配置Tailwind自定义颜色和字体 -->
@@ -15,257 +13,234 @@
             theme: {
                 extend: {
                     colors: {
-                        primary: '#165DFF',
-                        secondary: '#36CFC9',
-                        neutral: '#F5F7FA',
-                        dark: '#1D2129',
+                        birthday: {
+                            pink: '#FF6B8B',
+                            blue: '#6BA5FF',
+                            yellow: '#FFD166',
+                            green: '#06D6A0',
+                            purple: '#C896FF'
+                        }
                     },
                     fontFamily: {
-                        inter: ['Inter', 'system-ui', 'sans-serif'],
-                    },
+                        birthday: ['"Comic Sans MS"', '"Marker Felt"', 'cursive']
+                    }
                 }
             }
         }
     </script>
     
-    <!-- 自定义工具类 -->
     <style type="text/tailwindcss">
         @layer utilities {
-            .content-auto {
-                content-visibility: auto;
-            }
             .text-shadow {
                 text-shadow: 0 2px 4px rgba(0,0,0,0.1);
             }
-            .transition-custom {
-                transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            .text-shadow-lg {
+                text-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            }
+            .float {
+                animation: float 6s ease-in-out infinite;
+            }
+            .float-delay-1 {
+                animation: float 6s ease-in-out 1s infinite;
+            }
+            .float-delay-2 {
+                animation: float 6s ease-in-out 2s infinite;
+            }
+            .float-delay-3 {
+                animation: float 6s ease-in-out 3s infinite;
+            }
+            .pulse-slow {
+                animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+            }
+            .scale-in {
+                animation: scaleIn 0.5s ease-out forwards;
+            }
+            .fade-in {
+                animation: fadeIn 1s ease-out forwards;
             }
         }
-    </style>
-    
-    <style>
-        /* 全局样式 */
-        body {
-            font-family: 'Inter', system-ui, sans-serif;
-            background-color: #f9fafb;
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
         }
         
-        /* 动画效果 */
+        @keyframes scaleIn {
+            0% { transform: scale(0); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        
-        .animate-fade-in {
-            animation: fadeIn 0.5s ease-out forwards;
-        }
-        
-        .form-group input:focus + label,
-        .form-group input:not(:placeholder-shown) + label {
-            transform: translateY(-1.5rem) scale(0.85);
-            color: #165DFF;
+            0% { opacity: 0; }
+            100% { opacity: 1; }
         }
     </style>
 </head>
-<body class="min-h-screen flex items-center justify-center p-4 md:p-0">
-    <!-- 登录卡片容器 -->
-    <div class="w-full max-w-5xl bg-white rounded-2xl shadow-xl overflow-hidden flex flex-col md:flex-row animate-fade-in">
-        <!-- 左侧图片区域 - 仅在中等及以上屏幕显示 -->
-        <div class="hidden md:block md:w-1/2 bg-primary p-8 text-white relative overflow-hidden">
-            <!-- 背景装饰 -->
-            <div class="absolute inset-0 opacity-10">
-                <div class="absolute -right-10 -top-10 w-40 h-40 rounded-full bg-white"></div>
-                <div class="absolute left-1/4 bottom-1/4 w-60 h-60 rounded-full bg-white"></div>
-                <div class="absolute right-1/3 top-1/3 w-20 h-20 rounded-full bg-white"></div>
+<body class="min-h-screen bg-gradient-to-br from-blue-50 to-purple-100 overflow-hidden relative">
+    <!-- 背景装饰元素 -->
+    <div class="absolute inset-0 overflow-hidden pointer-events-none">
+        <div class="absolute top-10 left-10 w-16 h-16 bg-birthday-pink rounded-full opacity-20 float"></div>
+        <div class="absolute top-20 right-20 w-20 h-20 bg-birthday-blue rounded-full opacity-20 float-delay-1"></div>
+        <div class="absolute bottom-20 left-20 w-12 h-12 bg-birthday-yellow rounded-full opacity-20 float-delay-2"></div>
+        <div class="absolute bottom-40 right-40 w-18 h-18 bg-birthday-green rounded-full opacity-20 float-delay-3"></div>
+        <div class="absolute top-1/3 right-1/4 w-14 h-14 bg-birthday-purple rounded-full opacity-20 float"></div>
+    </div>
+
+    <!-- 气球 -->
+    <div class="absolute top-full left-1/5 w-16 h-24 bg-birthday-pink rounded-t-full float">
+        <div class="absolute bottom-0 left-1/2 w-1 h-16 bg-gray-300 -translate-x-1/2"></div>
+    </div>
+    
+    <div class="absolute top-full left-2/5 w-14 h-20 bg-birthday-blue rounded-t-full float-delay-1">
+        <div class="absolute bottom-0 left-1/2 w-1 h-14 bg-gray-300 -translate-x-1/2"></div>
+    </div>
+    
+    <div class="absolute top-full left-3/5 w-18 h-26 bg-birthday-yellow rounded-t-full float-delay-2">
+        <div class="absolute bottom-0 left-1/2 w-1 h-18 bg-gray-300 -translate-x-1/2"></div>
+    </div>
+    
+    <div class="absolute top-full left-4/5 w-15 h-22 bg-birthday-green rounded-t-full float-delay-3">
+        <div class="absolute bottom-0 left-1/2 w-1 h-16 bg-gray-300 -translate-x-1/2"></div>
+    </div>
+
+    <!-- 主要内容 -->
+    <div class="container mx-auto px-4 py-16 relative z-10 flex flex-col items-center justify-center min-h-screen">
+        <!-- 标题 -->
+        <h1 class="text-[clamp(2.5rem,8vw,5rem)] font-birthday font-bold text-birthday-pink text-center mb-6 text-shadow-lg scale-in opacity-0" style="animation-delay: 0.5s">
+            生日快乐！
+        </h1>
+        
+        <!-- 副标题 -->
+        <p class="text-[clamp(1.2rem,4vw,2rem)] font-birthday text-birthday-purple text-center mb-12 text-shadow fade-in opacity-0" style="animation-delay: 1s">
+            愿今天充满欢乐与惊喜！
+        </p>
+        
+        <!-- 生日蛋糕 -->
+        <div class="relative mb-16 scale-in opacity-0" style="animation-delay: 1.5s">
+            <!-- 蛋糕底座 -->
+            <div class="w-64 h-16 bg-birthday-pink mx-auto rounded-t-full relative">
+                <div class="absolute top-1/2 left-0 right-0 h-2 bg-birthday-yellow -translate-y-1/2"></div>
             </div>
             
-            <div class="relative z-10 h-full flex flex-col justify-between">
-                <div>
-                    <h1 class="text-[clamp(1.8rem,5vw,2.5rem)] font-bold mb-2 text-shadow">欢迎回来</h1>
-                    <p class="text-white/80 mb-8 max-w-md">请登录您的账号，继续使用我们的服务。如果您还没有账号，可以点击注册按钮创建一个新账号。</p>
-                </div>
-                
-                <div class="mt-auto">
-                    <div class="flex items-center mb-6">
-                        <div class="w-12 h-12 rounded-full bg-white/20 flex items-center justify-center mr-4">
-                            <i class="fa fa-shield text-xl"></i>
-                        </div>
-                        <div>
-                            <h3 class="font-semibold">安全保障</h3>
-                            <p class="text-sm text-white/80">您的数据将被安全保护</p>
-                        </div>
-                    </div>
-                    
-                    <div class="flex items-center">
-                        <div class="w-12 h-12 rounded-full bg-white/20 flex items-center justify-center mr-4">
-                            <i class="fa fa-lock text-xl"></i>
-                        </div>
-                        <div>
-                            <h3 class="font-semibold">加密传输</h3>
-                            <p class="text-sm text-white/80">所有信息均经过加密处理</p>
-                        </div>
-                    </div>
-                </div>
+            <!-- 蛋糕上层 -->
+            <div class="w-52 h-14 bg-birthday-pink mx-auto -mt-4 rounded-t-full relative">
+                <div class="absolute top-1/2 left-0 right-0 h-2 bg-birthday-yellow -translate-y-1/2"></div>
+            </div>
+            
+            <!-- 蜡烛 -->
+            <div class="w-3 h-10 bg-white mx-auto -mt-2 rounded-t-full relative">
+                <!-- 火焰 -->
+                <div class="w-4 h-4 bg-birthday-yellow rounded-full absolute -top-2 -left-0.5 pulse-slow"></div>
+            </div>
+            
+            <!-- 装饰 -->
+            <div class="flex justify-center gap-3 mt-2">
+                <div class="w-4 h-4 bg-birthday-blue rounded-full"></div>
+                <div class="w-4 h-4 bg-birthday-green rounded-full"></div>
+                <div class="w-4 h-4 bg-birthday-purple rounded-full"></div>
+                <div class="w-4 h-4 bg-birthday-yellow rounded-full"></div>
             </div>
         </div>
         
-        <!-- 右侧登录表单区域 -->
-        <div class="w-full md:w-1/2 p-8 md:p-12 flex flex-col">
-            <!-- 移动端标题 -->
-            <div class="md:hidden mb-8">
-                <h2 class="text-2xl font-bold text-dark mb-2">欢迎回来</h2>
-                <p class="text-gray-500">请登录您的账号继续使用</p>
-            </div>
-            
-            <!-- 登录表单 -->
-            <form id="loginForm" class="flex-1">
-                <div class="mb-8">
-                    <h2 class="text-2xl font-bold text-dark mb-2 hidden md:block">账号登录</h2>
-                    <p class="text-gray-500 hidden md:block">请输入您的账号信息</p>
-                </div>
-                
-                <!-- 用户名/邮箱输入 -->
-                <div class="form-group mb-6 relative">
-                    <input type="text" id="username" name="username" 
-                           class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-custom placeholder-transparent"
-                           placeholder="请输入用户名或邮箱" required>
-                    <label for="username" class="absolute left-4 top-3 text-gray-500 transition-custom pointer-events-none">
-                        用户名或邮箱
-                    </label>
-                    <div class="error-message text-red-500 text-sm mt-1 hidden">请输入用户名或邮箱</div>
-                </div>
-                
-                <!-- 密码输入 -->
-                <div class="form-group mb-6 relative">
-                    <input type="password" id="password" name="password" 
-                           class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-custom placeholder-transparent"
-                           placeholder="请输入密码" required>
-                    <label for="password" class="absolute left-4 top-3 text-gray-500 transition-custom pointer-events-none">
-                        密码
-                    </label>
-                    <button type="button" id="togglePassword" class="absolute right-4 top-3 text-gray-500 hover:text-primary transition-custom">
-                        <i class="fa fa-eye-slash"></i>
-                    </button>
-                    <div class="error-message text-red-500 text-sm mt-1 hidden">请输入密码</div>
-                </div>
-                
-                <!-- 记住我和忘记密码 -->
-                <div class="flex justify-between items-center mb-8">
-                    <label class="flex items-center cursor-pointer">
-                        <input type="checkbox" id="rememberMe" class="form-checkbox h-5 w-5 text-primary rounded border-gray-300 focus:ring-primary">
-                        <span class="ml-2 text-gray-600 text-sm">记住我</span>
-                    </label>
-                    <a href="#" class="text-primary hover:text-primary/80 text-sm transition-custom">忘记密码?</a>
-                </div>
-                
-                <!-- 登录按钮 -->
-                <button type="submit" class="w-full bg-primary hover:bg-primary/90 text-white font-medium py-3 px-4 rounded-lg transition-custom shadow-lg shadow-primary/20 hover:shadow-xl hover:shadow-primary/30 flex items-center justify-center">
-                    <span>登录</span>
-                    <i class="fa fa-arrow-right ml-2"></i>
-                </button>
-            </form>
-            
-            <!-- 分隔线 -->
-            <div class="my-6 flex items-center">
-                <div class="flex-1 h-px bg-gray-200"></div>
-                <span class="px-4 text-gray-400 text-sm">或使用以下方式登录</span>
-                <div class="flex-1 h-px bg-gray-200"></div>
-            </div>
-            
-            <!-- 社交登录 -->
-            <div class="flex space-x-4 mb-8">
-                <button class="flex-1 py-3 rounded-lg border border-gray-300 hover:border-gray-400 transition-custom flex items-center justify-center">
-                    <i class="fa fa-weixin text-green-500 text-xl"></i>
-                </button>
-                <button class="flex-1 py-3 rounded-lg border border-gray-300 hover:border-gray-400 transition-custom flex items-center justify-center">
-                    <i class="fa fa-qq text-blue-500 text-xl"></i>
-                </button>
-                <button class="flex-1 py-3 rounded-lg border border-gray-300 hover:border-gray-400 transition-custom flex items-center justify-center">
-                    <i class="fa fa-github text-gray-800 text-xl"></i>
-                </button>
-            </div>
-            
-            <!-- 注册提示 -->
-            <div class="text-center">
-                <p class="text-gray-600">还没有账号? <a href="#" class="text-primary font-medium hover:underline">立即注册</a></p>
-            </div>
+        <!-- 祝福信息 -->
+        <div class="bg-white/80 backdrop-blur-sm p-6 rounded-xl shadow-lg max-w-md w-full fade-in opacity-0" style="animation-delay: 2s">
+            <p class="text-center text-gray-700 font-birthday text-lg">
+                愿所有美好的事物都围绕着你，祝你度过一个难忘的生日！
+            </p>
         </div>
+        
+        <!-- 互动按钮 -->
+        <button id="celebrateBtn" class="mt-10 bg-birthday-pink hover:bg-birthday-pink/80 text-white font-bold py-3 px-8 rounded-full shadow-lg transition-all duration-300 transform hover:scale-105 active:scale-95 fade-in opacity-0" style="animation-delay: 2.5s">
+            <i class="fa fa-gift mr-2"></i> 点击庆祝
+        </button>
     </div>
-    
+
+    <!-- 烟花效果容器 -->
+    <div id="fireworks" class="fixed inset-0 pointer-events-none z-20"></div>
+
     <script>
-        // 等待DOM加载完成
-        document.addEventListener('DOMContentLoaded', function() {
-            // 获取表单元素
-            const loginForm = document.getElementById('loginForm');
-            const usernameInput = document.getElementById('username');
-            const passwordInput = document.getElementById('password');
-            const togglePassword = document.getElementById('togglePassword');
+        // 点击庆祝按钮触发烟花效果
+        document.getElementById('celebrateBtn').addEventListener('click', function() {
+            createFireworks(10); // 创建10个烟花
             
-            // 切换密码可见性
-            togglePassword.addEventListener('click', function() {
-                const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
-                passwordInput.setAttribute('type', type);
-                
-                // 切换图标
-                this.querySelector('i').classList.toggle('fa-eye');
-                this.querySelector('i').classList.toggle('fa-eye-slash');
-            });
+            // 播放生日快乐歌（这里只是模拟，实际项目中可以添加音频）
+            this.innerHTML = '<i class="fa fa-music mr-2"></i> 生日快乐！';
+            this.classList.add('bg-birthday-purple');
+            this.classList.remove('bg-birthday-pink');
             
-            // 表单验证
-            loginForm.addEventListener('submit', function(e) {
-                e.preventDefault();
-                let isValid = true;
-                
-                // 验证用户名
-                if (!usernameInput.value.trim()) {
-                    showError(usernameInput, '请输入用户名或邮箱');
-                    isValid = false;
-                } else {
-                    hideError(usernameInput);
-                }
-                
-                // 验证密码
-                if (!passwordInput.value.trim()) {
-                    showError(passwordInput, '请输入密码');
-                    isValid = false;
-                } else {
-                    hideError(passwordInput);
-                }
-                
-                // 如果表单验证通过，可以在这里添加登录逻辑
-                if (isValid) {
-                    // 模拟登录成功
-                    alert('登录成功！');
-                    // 实际应用中，这里会发送登录请求到服务器
-                    // loginForm.submit();
-                }
-            });
+            // 2秒后恢复按钮状态
+            setTimeout(() => {
+                this.innerHTML = '<i class="fa fa-gift mr-2"></i> 再次庆祝';
+                this.classList.remove('bg-birthday-purple');
+                this.classList.add('bg-birthday-pink');
+            }, 2000);
+        });
+        
+        // 创建烟花效果
+        function createFireworks(count) {
+            const fireworksContainer = document.getElementById('fireworks');
             
-            // 输入框获得焦点时隐藏错误信息
-            [usernameInput, passwordInput].forEach(input => {
-                input.addEventListener('focus', function() {
-                    hideError(this);
-                });
-            });
-            
-            // 显示错误信息
-            function showError(input, message) {
-                const formGroup = input.parentElement;
-                const errorElement = formGroup.querySelector('.error-message');
-                
-                input.classList.add('border-red-500');
-                errorElement.textContent = message;
-                errorElement.classList.remove('hidden');
+            // 清除之前的烟花
+            while (fireworksContainer.firstChild) {
+                fireworksContainer.removeChild(fireworksContainer.firstChild);
             }
             
-            // 隐藏错误信息
-            function hideError(input) {
-                const formGroup = input.parentElement;
-                const errorElement = formGroup.querySelector('.error-message');
-                
-                input.classList.remove('border-red-500');
-                errorElement.classList.add('hidden');
+            for (let i = 0; i < count; i++) {
+                setTimeout(() => {
+                    const firework = document.createElement('div');
+                    
+                    // 随机位置和颜色
+                    const x = Math.random() * 100;
+                    const y = Math.random() * 60 + 20;
+                    const colors = ['bg-birthday-pink', 'bg-birthday-blue', 'bg-birthday-yellow', 'bg-birthday-green', 'bg-birthday-purple'];
+                    const color = colors[Math.floor(Math.random() * colors.length)];
+                    
+                    firework.className = `absolute rounded-full ${color} opacity-0`;
+                    firework.style.left = `${x}%`;
+                    firework.style.top = `${y}%`;
+                    
+                    // 添加到容器
+                    fireworksContainer.appendChild(firework);
+                    
+                    // 动画效果
+                    setTimeout(() => {
+                        // 爆炸效果
+                        firework.style.transition = 'all 0.6s ease-out';
+                        firework.style.opacity = '1';
+                        firework.style.transform = 'scale(0)';
+                        
+                        // 随机大小
+                        const size = Math.random() * 100 + 50;
+                        firework.style.width = `${size}px`;
+                        firework.style.height = `${size}px`;
+                        
+                        // 消失效果
+                        setTimeout(() => {
+                            firework.style.opacity = '0';
+                            
+                            // 移除元素
+                            setTimeout(() => {
+                                if (fireworksContainer.contains(firework)) {
+                                    fireworksContainer.removeChild(firework);
+                                }
+                            }, 600);
+                        }, 400);
+                    }, 10);
+                }, i * 300); // 每个烟花间隔300ms
             }
+        }
+        
+        // 页面加载完成后，让气球上升
+        window.addEventListener('load', function() {
+            const balloons = document.querySelectorAll('.rounded-t-full:not(.scale-in)');
+            
+            balloons.forEach(balloon => {
+                setTimeout(() => {
+                    balloon.style.transition = 'top 8s ease-in-out';
+                    balloon.style.top = `${Math.random() * 30 + 10}%`;
+                }, Math.random() * 2000);
+            });
         });
     </script>
 </body>
